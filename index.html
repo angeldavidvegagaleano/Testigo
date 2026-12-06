@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <title>Testigo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main id="escenario" aria-label="Proyección Testigo">
+    <video id="fondo" playsinline loop preload="auto" aria-label="Video de Testigo"></video>
+
+    <section id="interfaz" aria-label="Controles de la experiencia">
+      <h1>Testigo</h1>
+      <p id="estado" role="status" aria-live="polite">Activa el micrófono para comenzar.</p>
+      <button id="iniciar" type="button">Activar micrófono</button>
+      <div id="calibracion" hidden>
+        <label for="umbral-silencio">Límite de silencio <output id="valor-silencio"></output></label>
+        <input id="umbral-silencio" type="range" min="-80" max="-10" step="1">
+        <label for="umbral-ruido">Límite de ruido <output id="valor-ruido"></output></label>
+        <input id="umbral-ruido" type="range" min="-80" max="-10" step="1">
+        <p id="nivel-audio">Nivel de entrada: — dBFS</p>
+        <button id="pantalla-completa" type="button">Pantalla completa</button>
+      </div>
+    </section>
+
+    <div id="subtitulos" aria-live="polite" aria-atomic="true" hidden></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="subtitulos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
