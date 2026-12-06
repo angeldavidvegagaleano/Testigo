@@ -39,14 +39,17 @@
   }
 
   function detenerVideo() {
+    if (!reproduciendo) return;
     reproduciendo = false;
     video.pause();
+    document.body.classList.add("en-negro");
     document.dispatchEvent(new CustomEvent("testigo:ruido"));
   }
 
   function reproducirVideo() {
     if (reproduciendo) return;
     reproduciendo = true;
+    document.body.classList.remove("en-negro");
     document.dispatchEvent(new CustomEvent("testigo:silencio"));
     var promesa = video.play();
     if (promesa && typeof promesa.catch === "function") {
@@ -79,7 +82,7 @@
       establecerEstado("Silencio detectado · video en reproducción");
       reproducirVideo();
     } else if (dbfs >= ruido) {
-      establecerEstado("Ruido detectado · emisión detenida");
+      establecerEstado("Ruido detectado · imagen a negro");
       detenerVideo();
     } else {
       establecerEstado("Nivel intermedio · se conserva el estado anterior");
@@ -99,6 +102,10 @@
       }
     }
     actualizarValores();
+  }
+
+  function sincronizarModoPantalla() {
+    document.body.classList.toggle("pantalla-completa", Boolean(document.fullscreenElement));
   }
 
   function iniciar() {
@@ -146,6 +153,7 @@
       document.exitFullscreen();
     }
   });
+  document.addEventListener("fullscreenchange", sincronizarModoPantalla);
 
   video.addEventListener("error", function () {
     establecerEstado("No se encontró el video. Añade el archivo en " + config.video + ".");

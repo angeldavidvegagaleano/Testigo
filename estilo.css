@@ -54,6 +54,17 @@ body {
   opacity: 1;
 }
 
+/* En pantalla completa se ocultan por completo los controles de instalación. */
+body.pantalla-completa #interfaz {
+  display: none;
+}
+
+/* El sonido por encima del umbral congela el video y cubre toda la imagen. */
+body.en-negro #fondo,
+body.en-negro #subtitulos {
+  visibility: hidden;
+}
+
 h1 {
   margin: 0 0 0.35rem;
   font: 1.4rem Georgia, "Times New Roman", serif;
