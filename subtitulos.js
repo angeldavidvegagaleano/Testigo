@@ -1,7 +1,7 @@
 /* Escribe aquí los versos, uno por elemento. La función permanece apagada
    hasta cambiar subtitulosActivos a true en config.js. */
 window.TESTIGO_SUBTITULOS = {
-  intervaloMs: 2000,
+  intervaloMs: 5000,
   versos: [
     // "Primer verso.",
     // "Segundo verso."
