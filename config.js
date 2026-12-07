@@ -7,5 +7,5 @@ window.TESTIGO_CONFIG = {
   // El estado cambia a ruido al superar este nivel. La diferencia crea histéresis.
   umbralRuidoDbfs: -42,
   frecuenciaLecturaMs: 100,
-  subtitulosActivos: false
+  subtitulosActivos: true
 };
